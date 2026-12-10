@@ -94,7 +94,7 @@ function createLayers<S extends SourceId>(source: S): Layers {
     choroplethLayers: [
       {
         layer: {
-          source,
+          source: "block-group",
           id: choroplethLayerId,
           type: "fill",
           paint: {
@@ -104,7 +104,7 @@ function createLayers<S extends SourceId>(source: S): Layers {
       },
       {
         layer: {
-          source,
+          source: "block-group",
           id: choroplethBorderLayerId,
           type: "line",
           paint: {
@@ -153,7 +153,7 @@ function createLayers<S extends SourceId>(source: S): Layers {
     heatmapLayers: [
       {
         layer: {
-          source: `${source}-heatmap`,
+          source: `block-group-heatmap`,
           id: heatmapLayerId,
           type: "heatmap",
           maxzoom: 20,
@@ -257,8 +257,16 @@ function createLayers<S extends SourceId>(source: S): Layers {
 }
 
 function addLayers(map: mapboxgl.Map, layers: Layer[]) {
+  console.log(map.getStyle().layers);
   layers.forEach(({ layer, before }) => {
-    map.addLayer(layer, before);
+    if (map.getLayer("block-group-heatmap")) {
+      console.log("looooooo");
+      map.addLayer(layer, "block-group-heatmap");
+    }
+    else {
+      console.log("nooop");
+      map.addLayer(layer, before);
+    }
   });
 }
 
@@ -308,9 +316,26 @@ function useMapLayersV2(map: mapboxgl.Map) {
 
     if (
       loadedSources.has("block-group") &&
-      loadedSources.has("block-group-heatmap")
+      loadedSources.has("block-group-heatmap") &&
+      controls.currentSource == "block-group"
     ) {
       addLayers(map, choroplethLayers);
+      addLayers(map, heatmapLayers);
+      isLayersAdded = true;
+
+      updateChoroplethLayerFeatureState(featureState.selectedFeatures);
+      updateChoroplethPaintProperties(controls.currentChoroplethMetric);
+      updateChoroplethBorderLayerFeatureState(featureState.selectedFeatureColors);
+  
+      updateHeatmapVisibility(controls.showHeatmap);
+      updateHeatmapTimeFilter(controls.currentMonthRange);
+    }
+    else if (
+      loadedSources.has("school-district") &&
+      loadedSources.has("block-group-heatmap") &&
+      controls.currentSource == "school-district"
+    ) {
+      addLayers(map, schoolDistrictLayers);
       addLayers(map, heatmapLayers);
       isLayersAdded = true;
 

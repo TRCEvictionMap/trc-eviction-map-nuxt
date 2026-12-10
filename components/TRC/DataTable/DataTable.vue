@@ -49,6 +49,11 @@ const {
       const _b = b.fields[sortBy].value as number;
       return direction === "asc" ? _a - _b : _b - _a;
     }
+    else if (typeof a.fields[sortBy].value === "string") {
+      const _a = a.fields[sortBy].value as string;
+      const _b = b.fields[sortBy].value as string;
+      return direction === "asc" ? _a.localeCompare(_b) : _b.localeCompare(_a);
+    }
     return 0;
   }
 );

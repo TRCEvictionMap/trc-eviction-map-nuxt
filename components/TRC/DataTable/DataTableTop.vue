@@ -74,8 +74,7 @@ const _sortDirection = computed({
           <span class="font-bold">{{ buttonText }}</span>
         </template>
       </TRCSelect>
-      <DownloadButton
-        :selectedRows="selectedRows"></DownloadButton>
+      
       <Transition name="fade">
         <div
           v-if="_sortBy"
@@ -92,6 +91,8 @@ const _sortDirection = computed({
           </TRCSelect>
         </div>
       </Transition>
+      <DownloadButton
+        :selectedRows="selectedRows"></DownloadButton>
     </div>
   </div>
 </template>

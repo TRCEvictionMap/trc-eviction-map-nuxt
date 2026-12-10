@@ -52,7 +52,7 @@ async function pullGeoJSON() {
     );
     writeGeojson(
       "block-group-choropleth",
-      validate(await rpc("get_block_group_choropleth")),
+      validate(await rpc("get_block_group_choropleth_with_districts")),
     );
     writeGeojson(
       "school-district-geom",

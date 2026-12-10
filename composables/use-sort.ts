@@ -17,7 +17,7 @@ function useSort<SortBy, Item>(
     setSortState,
     clearSortState
   } = useSortState<SortBy>();
-
+  watch(sortBy, () => console.log("sortby", sortBy));
   const data = computed(() => {
     if (sortBy.value) {
       return Array

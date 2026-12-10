@@ -118,6 +118,13 @@ const { columns, rows } = dataTableRowsAndCols({
       headerTitle: "Percent White",
       description: racePercentageDescription("White"),
     },
+    {
+      width: 150,
+      field: "district",
+      headerText: "School Districts",
+      headerTitle: "School Districts",
+      description: "School districts that overlap with this block group"
+    }
   ],
   rows: computed(
     () => featureProperties
@@ -143,7 +150,8 @@ const { columns, rows } = dataTableRowsAndCols({
             pct_pi,
             pct_wh,
           },
-          evictions
+          evictions,
+          district
         } = properties;
         const { n_filings, filing_rate } = evictions[controls.currentYear];
 
@@ -206,6 +214,10 @@ const { columns, rows } = dataTableRowsAndCols({
               value: pct_wh,
               text: `${pct_wh}%`,
             },
+            distrcit: {
+              value: district,
+              text: district
+            }
           },
         };
       })

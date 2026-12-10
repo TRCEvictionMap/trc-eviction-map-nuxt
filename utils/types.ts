@@ -73,6 +73,7 @@ interface DemographicFeatureProperties {
         pct_other: number;
         pct_multi: number;
     };
+    district?: string;
 }
 
 interface EvictionFeatureProperties {

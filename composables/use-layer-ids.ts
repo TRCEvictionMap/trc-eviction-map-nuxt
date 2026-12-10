@@ -7,7 +7,7 @@ function useLayerIds(source: SourceId) {
         choroplethLayerId: source + "-choropleth",
         choroplethBorderLayerId: source + "-choropleth-border",
         evictionsLayerId: source + "-evictions",
-        heatmapLayerId: source + "-heatmap",
+        heatmapLayerId: "block-group-heatmap",
         schoolDistrictLayerId:  "school-district-geom",
         schoolDistrictBorderId: "school-district-border"
     };

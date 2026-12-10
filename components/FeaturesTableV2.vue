@@ -125,6 +125,13 @@ const columns = computed( () => {
       headerTitle: "Percent White",
       description: racePercentageDescription("White alone"),
     },
+    {
+      width: 600,
+      field: "district",
+      headerText: "School Districts",
+      headerTitle: "School Districts",
+      description: "School districts that overlap with this block group"
+    }
   ]}
   else {
     return [
@@ -186,6 +193,7 @@ const rows: any = computed(
             pct_other,
             pct_pi,
             pct_wh,
+            district,
           } = featureProperties.bgChoropleth[featureId];
 
           return {
@@ -250,6 +258,10 @@ const rows: any = computed(
                 value: pct_wh,
                 text: `${pct_wh}%`,
               },
+              district: {
+                value: district,
+                text: district
+              }
             },
           };
         })

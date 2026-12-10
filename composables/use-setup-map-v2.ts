@@ -92,7 +92,7 @@ function useSetupMapV2(options: SetupMapOptions) {
         bgSDJson
       );
       featureProperties.loadHeatmap(
-        controls.currentSource,
+        "block-group",
         bgHeatmapJson
       );
 
